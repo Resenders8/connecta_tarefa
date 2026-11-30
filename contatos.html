@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatos | CONNECTA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo_connecta%20(1).png" alt="CONNECTA">
+                <span class="logo-text">
+                    <span class="logo-title">CONNECTA</span>
+                    <span class="logo-subtitle">Agenda de Contatos</span>
+                </span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="contatos.html" class="nav-link active" aria-current="page">Contatos</a>
+                <a href="sobre.html" class="nav-link">Sobre</a>
+                <div class="auth auth-mobile">
+                    <a href="login.html" class="btn btn-ghost">Entrar</a>
+                    <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+                </div>
+            </nav>
+
+            <form class="search-box" role="search" onsubmit="return false">
+                <img class="search-icon" src="assets/icons8-search.svg" alt="" aria-hidden="true">
+                <input type="search" id="busca" placeholder="Buscar contatos..." aria-label="Buscar contatos">
+            </form>
+
+            <div class="auth auth-desktop">
+                <a href="login.html" class="btn btn-ghost">Entrar</a>
+                <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+            </div>
+
+            <button class="hamburguer" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-head">
+            <div>
+                <h1>Seus contatos</h1>
+                <p class="page-sub" id="contador">Carregando...</p>
+            </div>
+            <button class="btn btn-primary" id="btn-novo" type="button">Novo contato</button>
+        </div>
+
+        <div class="filtros" role="group" aria-label="Filtrar contatos">
+            <button class="chip active" data-filtro="todos" type="button">Todos</button>
+            <button class="chip" data-filtro="favoritos" type="button">Favoritos</button>
+            <button class="chip" data-filtro="familia" type="button">Família</button>
+            <button class="chip" data-filtro="amigos" type="button">Amigos</button>
+            <button class="chip" data-filtro="trabalho" type="button">Trabalho</button>
+        </div>
+
+        <section class="grid-contatos" id="lista" aria-live="polite"></section>
+
+        <div class="vazio" id="vazio" hidden>
+            <h2 id="vazio-titulo">Nenhum contato por aqui</h2>
+            <p id="vazio-texto">Clique em Novo contato para adicionar o primeiro.</p>
+        </div>
+    </main>
+
+    <!-- Janela "Novo contato" -->
+    <dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+        <form class="form-contato" id="form-contato" novalidate>
+            <h2 id="modal-titulo">Novo contato</h2>
+
+            <label>
+                Nome
+                <input type="text" name="nome" autocomplete="off" required>
+            </label>
+
+            <label>
+                Telefone
+                <input type="tel" name="telefone" autocomplete="off" placeholder="(63) 99999-9999">
+            </label>
+
+            <label>
+                E-mail
+                <input type="email" name="email" autocomplete="off">
+            </label>
+
+            <label>
+                Categoria
+                <select name="categoria">
+                    <option value="familia">Família</option>
+                    <option value="amigos">Amigos</option>
+                    <option value="trabalho">Trabalho</option>
+                    <option value="outros">Outros</option>
+                </select>
+            </label>
+
+            <p class="auth-erro" id="modal-erro" role="alert"></p>
+
+            <div class="form-acoes">
+                <button type="button" class="btn btn-ghost" id="btn-cancelar">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Salvar contato</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="footer">
+        <!-- &copy; 2026 CONNECTA. Todos os direitos reservados. -->
+    </footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/contatos.js"></script>
+
+</body>
+</html>

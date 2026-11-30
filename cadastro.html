@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastrar | CONNECTA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-container">
+
+        <a href="index.html" class="logo">
+            <img src="assets/logo_connecta (1).png" alt="CONNECTA">
+
+            <span class="logo-text">
+                <span class="logo-title">CONNECTA</span>
+                <span class="logo-subtitle">Agenda de Contatos</span>
+            </span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">Início</a>
+            <a href="contatos.html" class="nav-link">Contatos</a>
+            <a href="sobre.html" class="nav-link">Sobre</a>
+        </nav>
+
+        <div class="auth auth-desktop">
+            <a href="login.html" class="btn btn-ghost">Entrar</a>
+            <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+        </div>
+
+    </div>
+</header>
+
+<main class="auth-page">
+
+    <div class="auth-card">
+
+        <h1>Criar conta</h1>
+
+        <p class="page-sub">
+            Preencha seus dados para começar a usar o CONNECTA.
+        </p>
+
+        <form class="auth-form" id="form-cadastro">
+
+            <label class="campo">
+                Nome completo
+                <input type="text" name="nome" placeholder="Digite seu nome"
+                       autocomplete="name" required>
+            </label>
+
+            <label class="campo">
+                E-mail
+                <input type="email" name="email" placeholder="Digite seu e-mail"
+                       autocomplete="email" required>
+            </label>
+
+            <label class="campo">
+                Senha
+                <input type="password" name="senha" placeholder="Crie uma senha"
+                       minlength="6" autocomplete="new-password" required>
+            </label>
+
+            <label class="campo">
+                Confirmar senha
+                <input type="password" name="confirmar"
+                       placeholder="Repita sua senha"
+                       autocomplete="new-password" required>
+            </label>
+
+            <p class="auth-erro" id="erro-cadastro" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                Criar conta
+            </button>
+
+        </form>
+
+        <p class="auth-troca">
+            Já possui uma conta?
+            <a href="login.html">Entrar</a>
+        </p>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>CONNECTA - Agenda de Contatos</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="js/supabase.js"></script>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>

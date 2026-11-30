@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre | CONNECTA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+    <!-- As duas linhas de CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo_connecta%20(1).png" alt="CONNECTA">
+                <span class="logo-text">
+                    <span class="logo-title">CONNECTA</span>
+                    <span class="logo-subtitle">Agenda de Contatos</span>
+                </span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="contatos.html" class="nav-link">Contatos</a>
+                <a href="sobre.html" class="nav-link active" aria-current="page">Sobre</a>
+                <div class="auth auth-mobile">
+                    <a href="login.html" class="btn btn-ghost">Entrar</a>
+                    <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+                </div>
+            </nav>
+
+            <form class="search-box" role="search" onsubmit="return false">
+                <img class="search-icon" src="assets/icons8-search.svg" alt="" aria-hidden="true">
+                <input type="search" placeholder="Buscar contatos..." aria-label="Buscar contatos">
+            </form>
+
+            <div class="auth auth-desktop">
+                <a href="login.html" class="btn btn-ghost">Entrar</a>
+                <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+            </div>
+
+            <button class="hamburguer" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="sobre-hero">
+            <h1>Todos os seus contatos, em um só lugar.</h1>
+            <p>
+                O CONNECTA é uma agenda online simples de usar. Você guarda nomes,
+                telefones e e-mails, separa as pessoas por grupo e encontra qualquer
+                contato em segundos, no computador ou no celular.
+            </p>
+            <div class="sobre-acoes">
+                <a href="cadastro.html" class="btn btn-primary">Criar conta grátis</a>
+                <a href="contatos.html" class="btn btn-ghost">Ver contatos</a>
+            </div>
+        </section>
+
+        <section class="recursos" aria-labelledby="t-recursos">
+            <h2 id="t-recursos">O que você pode fazer</h2>
+            <div class="recursos-grid">
+                <article class="recurso">
+                    <h3>Buscar rápido</h3>
+                    <p>Digite parte do nome e a lista se ajusta na hora.</p>
+                </article>
+                <article class="recurso">
+                    <h3>Organizar por grupo</h3>
+                    <p>Separe família, trabalho e amigos para achar cada pessoa mais fácil.</p>
+                </article>
+                <article class="recurso">
+                    <h3>Marcar favoritos</h3>
+                    <p>Deixe no topo as pessoas com quem você mais fala.</p>
+                </article>
+                <article class="recurso">
+                    <h3>Usar em qualquer tela</h3>
+                    <p>O layout se adapta ao computador, ao tablet e ao celular.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="passos" aria-labelledby="t-passos">
+            <h2 id="t-passos">Como começar</h2>
+            <ol>
+                <li><strong>Crie sua conta.</strong> Leva menos de um minuto.</li>
+                <li><strong>Adicione seus contatos.</strong> Nome e telefone já bastam.</li>
+                <li><strong>Busque quando precisar.</strong> Use a barra de busca no topo.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <!-- <p>© 2026 CONNECTA. Todos os direitos reservados.</p> -->
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
