@@ -1,18 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- MUDANÇA 1: título e descrição -->
+
     <title>CONNECTA | Agenda de Contatos</title>
     <meta name="description" content="O CONNECTA guarda seus contatos num só lugar, organizados e disponíveis em qualquer dispositivo.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- MUDANÇA 2: incluí o peso 700 na fonte -->
+
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
     <header class="header">
         <div class="header-container">
 
@@ -25,14 +30,26 @@
             </a>
 
             <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+
                 <a href="index.html" class="nav-link active" aria-current="page">Início</a>
                 <a href="contatos.html" class="nav-link">Contatos</a>
                 <a href="sobre.html" class="nav-link">Sobre</a>
 
+                <!-- AUTENTICAÇÃO NO CELULAR -->
                 <div class="auth auth-mobile">
-                    <a href="login.html" class="btn btn-ghost">Entrar</a>
-                    <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+
+                    <div id="auth-botoes-mobile">
+                        <a href="login.html" class="btn btn-ghost">Entrar</a>
+                        <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+                    </div>
+
+                    <div id="usuario-logado-mobile" hidden>
+                        <span id="nome-usuario-mobile"></span>
+                        <button type="button" class="btn btn-ghost btn-sair">Sair</button>
+                    </div>
+
                 </div>
+
             </nav>
 
             <form class="search-box" role="search" onsubmit="return false">
@@ -40,95 +57,134 @@
                 <input type="search" placeholder="Buscar contatos..." aria-label="Buscar contatos">
             </form>
 
+            <!-- AUTENTICAÇÃO NO COMPUTADOR -->
             <div class="auth auth-desktop">
-                <a href="login.html" class="btn btn-ghost">Entrar</a>
-                <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+
+                <div id="auth-botoes-desktop">
+                    <a href="login.html" class="btn btn-ghost">Entrar</a>
+                    <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+                </div>
+
+                <div id="usuario-logado-desktop" hidden>
+                    <span id="nome-usuario-desktop"></span>
+                    <button type="button" class="btn btn-ghost btn-sair">Sair</button>
+                </div>
+
             </div>
 
-            <button class="hamburguer" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
-                <span></span><span></span><span></span>
+            <button class="hamburguer" id="btn-menu"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="main-nav">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
             </button>
+
         </div>
     </header>
 
-    <!-- MUDANÇA 3: todo o <main> é novo (fica entre o </header> e o <footer>) -->
     <main>
 
         <section class="home-hero">
             <div class="home-wrap">
+
                 <h1>Todos os seus contatos num só lugar, sempre à mão.</h1>
+
                 <p class="home-lead">
                     O CONNECTA é uma agenda online para guardar telefones, e-mails e endereços
                     de forma organizada. Você encontra qualquer pessoa em segundos, de qualquer dispositivo.
                 </p>
+
                 <div class="home-actions">
                     <a href="cadastro.html" class="btn btn-primary">Criar minha agenda grátis</a>
                     <a href="sobre.html" class="btn btn-ghost">Conhecer o CONNECTA</a>
                 </div>
+
             </div>
         </section>
 
         <section class="home-why" aria-labelledby="why-title">
             <div class="home-wrap home-why-grid">
+
                 <h2 id="why-title">Por que usar o CONNECTA</h2>
 
                 <div class="home-reasons">
+
                     <div class="home-reason">
                         <h3>Nada de contato perdido</h3>
                         <p>Troque de celular ou perca o aparelho: seus contatos continuam salvos na sua conta.</p>
                     </div>
+
                     <div class="home-reason">
                         <h3>Busca rápida</h3>
                         <p>Digite parte do nome e o contato aparece. Sem rolar listas enormes.</p>
                     </div>
+
                     <div class="home-reason">
                         <h3>Tudo organizado</h3>
                         <p>Guarde telefone, e-mail, endereço e observações de cada pessoa no mesmo cadastro.</p>
                     </div>
+
                     <div class="home-reason">
                         <h3>Simples de usar</h3>
                         <p>Adicionar, editar e excluir contatos leva poucos cliques. Não precisa de treinamento.</p>
                     </div>
+
                 </div>
             </div>
         </section>
 
         <section class="home-steps" aria-labelledby="steps-title">
             <div class="home-wrap">
+
                 <h2 id="steps-title">Comece em três passos</h2>
+
                 <ol class="home-steps-list">
+
                     <li>
                         <h3>Crie sua conta</h3>
                         <p>Cadastre-se com nome e e-mail. Leva menos de um minuto.</p>
                     </li>
+
                     <li>
                         <h3>Adicione seus contatos</h3>
                         <p>Preencha os dados de cada pessoa e salve.</p>
                     </li>
+
                     <li>
                         <h3>Encontre quando precisar</h3>
                         <p>Use a busca no topo da página e vá direto ao contato.</p>
                     </li>
+
                 </ol>
+
             </div>
         </section>
 
         <section class="home-final">
             <div class="home-wrap">
+
                 <h2>Pronto para organizar seus contatos?</h2>
                 <p>Crie sua conta e adicione o primeiro contato agora.</p>
+
                 <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+
             </div>
         </section>
 
     </main>
 
-    <!-- MUDANÇA 4: rodapé (usa a classe .footer que você já tem) -->
     <footer class="footer">
-        <!-- &copy; 2026 CONNECTA. Todos os direitos reservados. -->
     </footer>
 
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/script.js"></script>
     <script src="js/auth.js"></script>
+
 </body>
 </html>

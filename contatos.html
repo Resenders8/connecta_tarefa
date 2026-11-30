@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -24,9 +25,17 @@
                 <a href="index.html" class="nav-link">Início</a>
                 <a href="contatos.html" class="nav-link active" aria-current="page">Contatos</a>
                 <a href="sobre.html" class="nav-link">Sobre</a>
+
                 <div class="auth auth-mobile">
-                    <a href="login.html" class="btn btn-ghost">Entrar</a>
-                    <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+                    <div id="auth-botoes-mobile">
+                        <a href="login.html" class="btn btn-ghost">Entrar</a>
+                        <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+                    </div>
+
+                    <div id="usuario-logado-mobile" hidden>
+                        <span id="nome-usuario-mobile"></span>
+                        <button type="button" class="btn btn-ghost btn-sair">Sair</button>
+                    </div>
                 </div>
             </nav>
 
@@ -36,8 +45,15 @@
             </form>
 
             <div class="auth auth-desktop">
-                <a href="login.html" class="btn btn-ghost">Entrar</a>
-                <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+                <div id="auth-botoes-desktop">
+                    <a href="login.html" class="btn btn-ghost">Entrar</a>
+                    <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+                </div>
+
+                <div id="usuario-logado-desktop" hidden>
+                    <span id="nome-usuario-desktop"></span>
+                    <button type="button" class="btn btn-ghost btn-sair">Sair</button>
+                </div>
             </div>
 
             <button class="hamburguer" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
@@ -71,7 +87,7 @@
         </div>
     </main>
 
-    <!-- Janela "Novo contato" -->
+    <!-- Janela Novo contato -->
     <dialog class="modal" id="modal" aria-labelledby="modal-titulo">
         <form class="form-contato" id="form-contato" novalidate>
             <h2 id="modal-titulo">Novo contato</h2>
@@ -114,12 +130,10 @@
         <!-- &copy; 2026 CONNECTA. Todos os direitos reservados. -->
     </footer>
 
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
-<script src="js/script.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/contatos.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/contatos.js"></script>
 </body>
 </html>

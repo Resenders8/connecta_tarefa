@@ -1414,3 +1414,46 @@ img {
     }
 
 }
+
+
+/* =========================================================
+   USUÁRIO LOGADO
+   ========================================================= */
+
+.usuario-logado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 10px;
+}
+
+/* Organização dos elementos de autenticação */
+.auth-mobile > div,
+.auth-desktop > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Esconder elementos desativados */
+[hidden],
+#auth-botoes-mobile[hidden],
+#auth-botoes-desktop[hidden],
+#usuario-logado-mobile[hidden],
+#usuario-logado-desktop[hidden] {
+    display: none !important;
+}
+
+/* Ajustes para celular */
+@media (max-width: 820px) {
+    .auth-mobile > div {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .auth-mobile .btn {
+        width: 100%;
+    }
+}

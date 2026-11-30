@@ -2,6 +2,74 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // =========================
+    // MOSTRAR USUÁRIO LOGADO
+    // =========================
+
+    const botoesMobile = document.getElementById("auth-botoes-mobile");
+    const botoesDesktop = document.getElementById("auth-botoes-desktop");
+
+    const usuarioMobile = document.getElementById("usuario-logado-mobile");
+    const usuarioDesktop = document.getElementById("usuario-logado-desktop");
+
+    const nomeMobile = document.getElementById("nome-usuario-mobile");
+    const nomeDesktop = document.getElementById("nome-usuario-desktop");
+
+    if (
+        botoesMobile && botoesDesktop &&
+        usuarioMobile && usuarioDesktop &&
+        nomeMobile && nomeDesktop
+    ) {
+        supabaseClient.auth.getSession().then(({ data, error }) => {
+
+            if (error || !data.session) return;
+
+            const usuario = data.session.user;
+            const nome = usuario.user_metadata?.nome || "Usuário";
+
+            botoesMobile.hidden = true;
+            botoesDesktop.hidden = true;
+
+            usuarioMobile.hidden = false;
+            usuarioDesktop.hidden = false;
+
+            nomeMobile.textContent = `Olá, ${nome}!`;
+            nomeDesktop.textContent = `Olá, ${nome}!`;
+
+        }).catch(error => {
+            console.error("Erro ao verificar sessão:", error);
+        });
+    }
+
+    // =========================
+    // BOTÃO SAIR
+    // =========================
+
+    const botoesSair = document.querySelectorAll(".btn-sair");
+
+    botoesSair.forEach((botao) => {
+        botao.addEventListener("click", async () => {
+
+            botao.disabled = true;
+            botao.textContent = "Saindo...";
+
+            try {
+                const { error } = await supabaseClient.auth.signOut();
+
+                if (error) throw error;
+
+                window.location.href = "index.html";
+
+            } catch (error) {
+                console.error("Erro ao sair:", error);
+                alert("Não foi possível sair da conta.");
+
+                botao.disabled = false;
+                botao.textContent = "Sair";
+            }
+        });
+    });
+
+    // =========================
     // CADASTRO
     // =========================
 
@@ -71,7 +139,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-
 
     // =========================
     // LOGIN
